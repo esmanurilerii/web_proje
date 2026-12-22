@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="ust-bar">
+        <nav>
+            <div class="menu-grup sol-grup">
+                <a href="anasayfa.html">Ana Sayfa</a>
+                <a href="menu.html">Menü</a>
+                <a href="rezervasyon.html">Rezervasyon</a>
+            </div>
+            <div class="logo-alan">
+                <a href="anasayfa.html">
+                    <img src="gorseller/logo.png" alt="Kafe Logosu" class="site-logo">
+                </a>
+            </div>
+            <div class="menu-grup sag-grup">
+                <a href="iletisim.html">İletişim</a>
+                <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="sayfa">
+        <h1>Admin Paneli</h1>
+
+        <section id="girisAlani" class="ana-cerceve" style="max-width: 420px;">
+            <h2>Yönetici Girişi</h2>
+            <form id="adminGirisFormu" class="form-izgara" style="grid-template-columns: 1fr;">
+                <div class="form-grup">
+                    <label for="adminSifre">Şifre</label>
+                    <input type="password" id="adminSifre" required placeholder="Şifre girin">
+                </div>
+                <button type="submit">Giriş Yap</button>
+            </form>
+            <p id="girisHata" style="color: #8b2635; display: none; text-align: center;">Şifre hatalı.</p>
+        </section>
+
+        <section id="panelAlani" style="display: none;">
+            <div class="ana-cerceve" style="margin-bottom: 24px;">
+                <h2>Yeni Ürün Ekle</h2>
+                <form id="urunEkleFormu">
+                    <div class="form-izgara">
+                        <div class="form-grup">
+                            <label for="urunKategori">Kategori</label>
+                            <select id="urunKategori" required>
+                                <option value="Sıcak İçecekler">Sıcak İçecekler</option>
+                                <option value="Soğuk İçecekler">Soğuk İçecekler</option>
+                                <option value="Tatlılar">Tatlılar</option>
+                                <option value="Atıştırmalıklar">Atıştırmalıklar</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="urunAd">Ürün Adı</label>
+                            <input type="text" id="urunAd" required placeholder="Örn: Filtre Kahve">
+                        </div>
+                        <div class="form-grup">
+                            <label for="urunFiyat">Fiyat</label>
+                            <input type="text" id="urunFiyat" required placeholder="Örn: 215 TL">
+                        </div>
+                        <div class="form-grup">
+                            <label for="urunGorsel">Görsel Dosyası</label>
+                            <input type="text" id="urunGorsel" value="gorseller/menu17.jpg" required>
+                        </div>
+                        <div class="form-grup tam-genislik">
+                            <label for="urunAciklama">Açıklama</label>
+                            <textarea id="urunAciklama" rows="2" placeholder="Kısa açıklama"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit">Ürünü Kaydet</button>
+                    <button type="button" id="cikisBtn" style="margin-left: 10px;">Çıkış Yap</button>
+                </form>
+            </div>
+
+            <div class="ana-cerceve" style="margin-bottom: 24px;">
+                <h2>Kayıtlı Ürünler</h2>
+                <div id="adminUrunListesi" class="urun-kartlari"></div>
+            </div>
+
+            <div class="ana-cerceve">
+                <h2>Gelen Rezervasyonlar</h2>
+                <div id="adminRezervasyonListesi"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="magaza.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,526 @@
+
+* {
+   box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7faf7;
+    color: #333;
+    background-image: linear-gradient(rgba(246, 242, 226, 0.45), rgba(246, 242, 226, 0.45)), url('gorseller/arkaplan.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.sayfa {
+    padding: 40px;
+    min-height: 80vh;
+    display: block;
+}
+
+h1, h2, h3 {
+    color:#315c45;
+}
+
+h1 {
+    background-color: #355c45;
+    color: #fff8e9;
+    text-align:center;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    text-align: center;
+    background-color: transparent;
+}
+
+h3 {
+    font-size: 20px;
+    margin-bottom: 12px;}
+
+p {
+    line-height: 1.6;}
+
+header {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(246, 242, 226, 0.95);
+    border-bottom: 1px solid #9ab39c;
+}
+
+.ust-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: rgba(246, 242, 226, 0.92); 
+    border-bottom: 1px solid #9ab39c;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 95px;
+    min-height: 95px;          
+    box-sizing: border-box;
+    position: relative;
+    padding: 12px 48px;
+}
+
+nav {
+    background-color: #fbf9f0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.menu-grup,
+.sol-grup,
+.sag-grup {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.sol-grup {
+    justify-content: flex-end; 
+    padding-right: 28px;
+}
+
+.sag-grup {
+    justify-content: flex-start; 
+    padding-left: 28px;
+}
+
+.logo-alan {
+    display: flex;
+    width: 136px;
+    height: 136px;
+    flex-shrink: 0;
+    border: 2px solid #526b4a;
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #f6f2e2;
+    box-shadow: 0 4px 12px rgba(31, 58, 44, 0.12);
+    position: relative;
+    top: 12px;
+    z-index: 2;
+}
+
+.site-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0;
+}
+
+.ust-bar button {
+    background-color: transparent;
+    border: none;
+    color: #1f3a2c;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.ust-bar button:hover {
+    background-color: #b7cbb9;
+}
+
+nav a {
+    text-decoration: none;
+    color: #315c45;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #8aaa91;
+}
+
+#anasayfa {
+    display: block;
+    text-align: center;
+
+}
+
+#anasayfa img {
+   display: block;
+    max-width: 900px;
+    width: 100%;
+    height: 400px;
+    margin: 24px auto 0;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 8px 24px rgba(31, 58, 44, 0.14); 
+}
+
+@media (max-width: 850px) {
+    #anasayfa img {
+        max-width: 100%;
+        height: 260px;
+    }
+}
+
+.menu-bolumu {
+    padding: 20px;
+}
+
+.menu-bolumu h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.ana-cerceve {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 2px solid #526b4a;
+    border-radius: 12px;
+    background-color:#fbf9f0;
+}
+
+.urun-kartlari {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.urun-kart {
+    background-color:#fbf9f0;
+    border: 1px solid #526b4a;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.urun-kart:hover {
+    transform: translateY(-5px);
+}
+
+.urun-kart img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.urun-kart h3 {
+    color: #6b4226;
+    margin: 12px 0 6px;
+}
+
+.urun-kart p {
+    color: #777;
+    margin: 0 0 8px;
+}
+
+.urun-kart span {
+    font-weight: bold;
+    color: #6b4226;
+}
+
+button {
+    background-color: #315c45;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #6b9278;
+}
+
+.basari-serit {
+    background-color:  #315c45;
+    color:  white;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.ana-cerceve.rezervasyon-yan-yana {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    background-color:#b7cbb9; 
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.rezervasyon-yan-yana .rezervasyon-sol-alan {
+    flex: 1.15 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; 
+    padding: 8px;
+}
+
+.rezervasyon-yan-yana .rezervasyon-sol-alan form,
+.rezervasyon-yan-yana .rezervasyon-sol-alan .basari-serit {
+    width: 100%;
+}
+
+.rezervasyon-formu {
+    flex: 1.15 1 0;
+    min-width: 0;
+    border: 2px solid #526b4a;
+    margin: 0;
+    padding: 8px;
+}
+
+.rezervasyon-yan-yana .rezervasyon-gorsel-alan {
+    flex: 0.95;
+    min-width: 280px;
+    min-height: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.rezervasyon-yan-yana .rezervasyon-gorsel-alan img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 850px) {
+    .ana-cerceve.rezervasyon-yan-yana {
+        flex-direction: column;
+    }
+    .rezervasyon-yan-yana .rezervasyon-formu {
+        max-width: 750px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+.form-izgara {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.form-grup {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.tam-genislik {
+    grid-column: span 2;
+}
+
+.form-grup input,
+.form-grup select,
+.form-grup textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color:#fbf9f0;
+    border-color: #9ab39c;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-grup input:focus,
+.form-grup select:focus,
+.form-grup textarea:focus {
+    border-color: #6b4226;
+}
+
+.rezervasyon-formu button,
+.rezervasyon-formu input[type="submit"],
+.yeni-rezervasyon-btn {
+    display: inline-block;
+    width: auto;
+    align-self: flex-start;
+    margin-top: 10px;
+    background-color: #315c45;
+    color: #fff8e9;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rezervasyon-formu button:hover,
+.yeni-rezervasyon-btn:hover {
+    background-color: #6b9278;
+}
+
+.ana-cerceve.iletisim-yan-yana {
+    display: flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 920px;
+    margin: 0 auto;
+    background-color:#b7cbb9; 
+    border:2px solid #526b4a;
+    border-radius: 12px;
+    padding: 24px;
+    overflow: hidden;
+    
+}
+.iletisim-yan-yana .iletisim-bilgileri {
+    flex: 0 1 260px;
+    min-width: 200px;
+    text-align: left;
+}
+.iletisim-bilgileri h2 {
+    color: #526b4a;
+    text-align: left;
+    margin: 8px 0 4px;
+}
+.iletisim-bilgileri p {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #1f3a2c;
+    word-break: break-word;
+}
+
+.iletisim-yan-yana .iletisim-gorsel-alan {
+   flex: 1 0 340px;
+    width: 340px;
+    max-width: 100%;
+    margin: 8px; 
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: rgba(251, 249, 240, 0.45);
+}
+
+.iletisim-yan-yana .iletisim-gorsel-alan img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+@media (max-width: 850px) {
+    .ana-cerceve.iletisim-yan-yana {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+    .iletisim-yan-yana .iletisim-gorsel-alan {
+    flex: none;
+    width: auto;
+    margin: 8px 0 0;
+    }
+}
+
+.hakkimizda-serit-metin {
+    max-width: 820px;
+    margin: 12px auto 24px;
+    padding: 18px 24px;
+    color:#1f3a2c;
+    font-weight: 600;
+    background-color: rgba(251, 249, 240, 0.92);
+    border-radius:5px;
+    border:3px solid #526b4a;
+    line-height: 1.7;
+    box-sizing: border-box;
+    box-shadow: 0 4px 14px rgba(31, 58, 44, 0.08);
+}
+.hakkimizda-serit-metin * {
+    color: inherit;
+}
+
+.calisma-saatleri-kutu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background-color: #355c45;
+    border: 1px solid #9ab39c;
+    max-width: 520px;
+    margin: 24px auto;
+    padding: 20px 34px;
+    border-radius: 12px;
+    text-align: left;
+}
+.calisma-saatleri-metin {
+    flex: 1;
+}
+
+.calisma-saatleri-kutu h3 {
+    color: #fff8e9;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.calisma-saatleri-kutu p {
+    color: #fff8e9;
+    margin: 6px 0;
+}
+.calisma-saatleri-kutu .kutu-logo {
+    display: block;
+    width: 130px;
+    height: auto;
+    margin: 0;
+    opacity: 0.95;
+}
+@media (max-width: 600px) {
+    .calisma-saatleri-kutu {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px 24px;
+    }
+
+    .calisma-saatleri-kutu .kutu-logo {
+        width: 80px;
+    }
+}
+
+    

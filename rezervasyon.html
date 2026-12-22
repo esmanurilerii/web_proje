@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COFFEE - Rezervasyon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="ust-bar">
+        <nav>
+            <div class="menu-grup sol-grup">
+                <a href="anasayfa.html">Ana Sayfa</a>
+                <a href="menu.html">Menü</a>
+                <a href="rezervasyon.html">Rezervasyon</a>
+            </div>
+            <div class="logo-alan">
+                <a href="anasayfa.html">
+                    <img src="gorseller/logo.png" alt="Kafe Logosu" class="site-logo">
+                </a>
+            </div>
+            <div class="menu-grup sag-grup">
+                <a href="iletisim.html">İletişim</a>
+                <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="rezervasyon" class="sayfa">
+        <h2>Bizimle keyifli vakit geçirmek için hemen yerinizi ayırtın.</h2>
+        <div class="ana-cerceve rezervasyon-yan-yana">
+            <div class="rezervasyon-sol-alan" style="flex: 1.25;">
+                <div id="basariMesaji" class="basari-serit" style="display: none;">
+                    <p style="margin: 0 0 14px;">Rezervasyonunuz oluşturulmuştur. Bizi tercih ettiğiniz için teşekkür ederiz.</p>
+                    <button type="button" class="yeni-rezervasyon-btn" onclick="yeniRezervasyonAc()">
+                        Yeni Rezervasyon
+                    </button>
+                </div>
+
+                <form id="rezervasyonForm" class="rezervasyon-formu" onsubmit="rezervasyonOlustur(event)">
+                    <div class="form-izgara">
+                        <div class="form-grup">
+                            <label for="adsoyad">Adınızı Soyadınız:</label>
+                            <input type="text" id="adsoyad" name="adsoyad" placeholder="Adınızı giriniz" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="telefon">Telefon Numaranız:</label>
+                            <input type="tel" id="telefon" name="telefon" placeholder="Telefon numaranızı giriniz" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="tarih">Rezervasyon Tarihi:</label>
+                            <input type="date" id="tarih" name="tarih" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="saat">Saat:</label>
+                            <select id="saat" name="saat" required>
+                                <option value="">Saat Seçiniz</option>
+                                <option value="10:00">10:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:00">11:00</option>
+                                <option value="11:30">11:30</option>
+                                <option value="12:00">12:00</option>
+                                <option value="12:30">12:30</option>
+                                <option value="13:00">13:00</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="14:30">14:30</option>
+                                <option value="15:00">15:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="16:30">16:30</option>
+                                <option value="17:00">17:00</option>
+                                <option value="17:30">17:30</option>
+                                <option value="18:00">18:00</option>
+                                <option value="18:30">18:30</option>
+                                <option value="19:00">19:00</option>
+                                <option value="19:30">19:30</option>
+                                <option value="20:00">20:00</option>
+                                <option value="20:30">20:30</option>
+                                <option value="21:00">21:00</option>
+                                <option value="21:30">21:30</option>
+                                <option value="22:00">22:00</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label for="kisi">Kişi Sayısı:</label>
+                            <select id="kisi" name="kisi" required>
+                                <option value="">Kişi sayısı seçiniz</option>
+                                <option value="1">1 Kişi</option>
+                                <option value="2">2 Kişi</option>
+                                <option value="3">3 Kişi</option>
+                                <option value="4">4 Kişi</option>
+                                <option value="5">5 Kişi</option>
+                                <option value="6">6 Kişi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grup tam-genislik">
+                        <label for="mesaj">Mesajınız:</label>
+                        <textarea id="mesaj" name="mesaj" rows="3" placeholder="Bize iletmek istediğiniz mesajı yazın..."></textarea>
+                    </div>
+                    <br><br>
+                    <button type="submit">Rezervasyon Oluştur</button>
+                </form>
+            </div>
+
+            <div class="rezervasyon-gorsel-alan">
+                <img src="gorseller/rezervasyon.jpeg" alt="Manzaralı Kafe Masası">
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const REZ_ANAHTARI = "rezervasyonlar";
+        function rezervasyonOlustur(event) {
+            if (event) event.preventDefault();
+
+            const adSoyad = document.getElementById("adsoyad").value.trim();
+            const telefon = document.getElementById("telefon").value.trim();
+            const tarih = document.getElementById("tarih").value;
+            const saat = document.getElementById("saat").value;
+            const kisi = document.getElementById("kisi").value;
+            const mesaj = document.getElementById("mesaj").value.trim();
+
+            if (adSoyad === "" || telefon === "" || tarih === "" || saat === "" || kisi === "") {
+                alert("Lütfen tüm zorunlu alanları doldurun");
+                return;
+            }
+
+            const rezervasyon = {
+                id: Date.now(),
+                adSoyad: adSoyad,
+                telefon: telefon,
+                tarih: tarih,
+                saat: saat,
+                kisi: kisi,
+                mesaj: mesaj,
+                kayitZamani: new Date().toISOString()
+            };
+
+            const rezervasyonlar = JSON.parse(localStorage.getItem(REZ_ANAHTARI)) || [];
+            rezervasyonlar.push(rezervasyon);
+            localStorage.setItem(REZ_ANAHTARI, JSON.stringify(rezervasyonlar));
+
+            document.getElementById("rezervasyonForm").reset();
+            document.getElementById("rezervasyonForm").style.display = "none";
+            document.getElementById("basariMesaji").style.display = "block";
+        }
+
+        function yeniRezervasyonAc() {
+            document.getElementById("rezervasyonForm").reset();
+            document.getElementById("rezervasyonForm").style.display = "block";
+            document.getElementById("basariMesaji").style.display = "none";
+        }
+
+        const bugun = new Date();
+        const yil = bugun.getFullYear();
+        const ay = String(bugun.getMonth() + 1).padStart(2, '0');
+        const gun = String(bugun.getDate()).padStart(2, '0');
+        const bugununTarihi = yil + "-" + ay + "-" + gun;
+        document.getElementById("tarih").min = bugununTarihi;
+    </script>
+</body>
+</html>

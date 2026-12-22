@@ -1,0 +1,7 @@
+Kod snippet'i
+node_modules/
+brewed.db
+brewed.db-journal
+*.log
+.DS_Store
+Thumbs.db
