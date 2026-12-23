@@ -80,6 +80,10 @@ app.post("/api/rezervasyonlar", (req, res) => {
   });
 });
 
+app.get("/", (req, res) => {
+    res.redirect("/anasayfa.html");
+});
+
 app.listen(3000, () => {
   console.log("Sunucu çalışıyor: http://localhost:3000/anasayfa.html");
 });
