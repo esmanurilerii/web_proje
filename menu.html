@@ -20,8 +20,8 @@
         </a>
       </div>
       <div class="menu-grup sag-grup">
-        <a href="iletisim.html">İletişim</a>
         <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
         <a href="admin.html">Admin</a>
       </div>
     </nav>
@@ -181,32 +181,55 @@
                 return `gorseller/${deger}`;
             }
 
-            document.addEventListener("DOMContentLoaded", () => {
-                if (typeof urunleriGetir !== "function") return;
+            function guvenliMetin(metin) {
+                return String(metin ?? "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
 
-                const urunler = urunleriGetir();
+            function fiyatMetni(fiyat) {
+                const ham = String(fiyat ?? "").trim();
+                if (!ham) return "";
+                return /tl|₺/i.test(ham) ? ham : `${ham} TL`;
+            } 
+
+            document.addEventListener("DOMContentLoaded", async () => {
+              try{
+                const res = await fetch("/api/urunler");
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                const urunler = await res.json();
+                if (!Array.isArray(urunler)) return;
+
                 urunler.forEach((u) => {
                     const hedefId = KATEGORI_ID[u.kategori];
                     const kapsayici = hedefId ? document.getElementById(hedefId) : null;
                     if (!kapsayici) return;
-                    if (kapsayici.querySelector(`[data-urun-id="${u.id}"]`)) return;
+                    if (u.id && kapsayici.querySelector(`[data-urun-id="${u.id}"]`)) return;
 
                     const kart = document.createElement("div");
                     kart.className = "urun-kart";
-                    kart.dataset.urunId = u.id;
+                    if (u.id) kart.dataset.urunId = u.id;
 
-                    const ad = typeof guvenliMetin === "function" ? guvenliMetin(u.ad) : u.ad;
-                    const aciklama = typeof guvenliMetin === "function" ? guvenliMetin(u.aciklama || "") : (u.aciklama || "");
-                    const fiyat = typeof guvenliMetin === "function" ? guvenliMetin(u.fiyat) : u.fiyat;
+                    const ad = guvenliMetin(u.ad);
+                    const aciklama = guvenliMetin(u.aciklama || "");
+                    const fiyat = guvenliMetin(fiyatMetni(u.fiyat));
+                    const gorsel = guvenliMetin(gorselYolu(u.gorsel));
 
                     kart.innerHTML = `
-                        <img src="${gorselYolu(u.gorsel)}" alt="${ad}">
+                        <img src="${gorsel}" alt="${ad}">
                         <h3>${ad}</h3>
                         <p>${aciklama}</p>
                         <span>${fiyat}</span>
                     `;
                     kapsayici.appendChild(kart);
                 });
+              }catch (err) {
+                console.error("Menü ürünleri yüklenmedi:",err);
+              }           
             });
         })();
     </script>

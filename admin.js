@@ -8,15 +8,20 @@ function paneliGoster() {
     adminRezervasyonlariCiz();
 }
 
-function adminUrunleriCiz() {
+async function adminUrunleriCiz() {
     const kapsayici = document.getElementById("adminUrunListesi");
-    const urunler = urunleriGetir();
     kapsayici.innerHTML = "";
 
-    if (urunler.length === 0) {
-        kapsayici.innerHTML = "<p>Henüz ürün yok.</p>";
-        return;
-    }
+    try {
+        const res = await fetch("/api/urunler");
+        if (!res.ok) throw new Error("Ürünler alınamadı: " + res.status);
+        const urunler = await res.json();
+
+    kapsayici.innerHTML = "";
+        if (!Array.isArray(urunler) || urunler.length === 0) {
+            kapsayici.innerHTML = "<p>Henüz ürün yok.</p>";
+            return;
+        }
 
     urunler.forEach(function (u) {
         const kart = document.createElement("article");
@@ -48,31 +53,59 @@ function adminUrunleriCiz() {
         kart.append(img, baslik, kategori, aciklama, fiyat, silBtn);
         kapsayici.appendChild(kart);
     });
+   } catch (err) {
+    console.error(err);
+    kapsayici.innerHTML ="<p>Ürünler yüklenirken hata oluştu.</p>";
+   }
 }
 
-function urunSil(id) {
-    const kalan = urunleriGetir().filter((u) => u.id !== id);
-    urunleriKaydet(kalan);
-    adminUrunleriCiz();
-}
-
-function adminRezervasyonlariCiz() {
-    const kapsayici = document.getElementById("adminRezervasyonListesi");
-    const kayitlar = rezervasyonlariGetir();
-
-    if (kayitlar.length === 0) {
-        kapsayici.innerHTML = "<p>Henüz rezervasyon kaydı yok.</p>";
-        return;
+async function urunSil(id) {
+    try {
+        const res = await fetch(`/api/urunler/${id}`, { method: "DELETE" });
+        if (!res.ok) throw new Error("Silme başarısız: " + res.status);
+        adminUrunleriCiz();
+    } catch (err) {
+        console.error(err);
+        alert("Ürün silinemedi.");
     }
-
-    kapsayici.innerHTML = kayitlar.map((r) => `
-        <div class="urun-kart" style="margin-bottom: 12px; text-align: left;">
-            <h3>${guvenliMetin(r.adSoyad)} (${guvenliMetin(r.kisi)} kişi)</h3>
-            <p>Tarih / Saat: ${guvenliMetin(r.tarih)} - ${guvenliMetin(r.saat)} | Tel: ${guvenliMetin(r.telefon)}</p>
-            ${r.mesaj ? `<p>Not: ${guvenliMetin(r.mesaj)}</p>` : ""}
-        </div>
-    `).join("");
 }
+
+async function adminRezervasyonlariCiz() {
+    const kapsayici = document.getElementById("adminRezervasyonListesi");
+    kapsayici.innerHTML="<p>Yükleniyor...</p>";
+
+    try{
+    const res = await fetch("/api/rezervasyonlar");
+        if (!res.ok) throw new Error("Rezervasyonlar alınamadı: " + res.status);
+        const kayitlar = await res.json();
+
+        if (!Array.isArray(kayitlar) || kayitlar.length === 0) {
+            kapsayici.innerHTML = "<p>Henüz rezervasyon kaydı yok.</p>";
+            return;
+        }
+
+    kapsayici.innerHTML = kayitlar.map((r) => {
+        const adSoyad = r.ad_soyad ?? r.adSoyad ?? "";
+        const kisi = r.kisi ?? "";
+        const tarih = r.tarih ?? "";
+        const saat = r.saat ?? "";
+        const telefon = r.telefon ?? "";
+        const mesaj = r.mesaj ?? "";
+        
+        return `
+        <div class="urun-kart" style="margin-bottom: 12px; text-align: left;">
+            <h3>${guvenliMetin(adSoyad)} (${guvenliMetin(kisi)} kişi)</h3>
+            <p>Tarih / Saat: ${guvenliMetin(tarih)} - ${guvenliMetin(saat)} | Tel: ${guvenliMetin(telefon)}</p>
+            ${mesaj ? `<p>Not: ${guvenliMetin(mesaj)}</p>` : ""}
+        </div>
+        `;
+    }).join("");
+   } catch (err) {
+        console.error(err);
+        kapsayici.innerHTML = "<p>Rezervasyonlar yüklenirken hata oluştu.</p>";
+    } 
+}
+
 
 document.addEventListener("DOMContentLoaded", () => {
     if (sessionStorage.getItem(OTURUM_ANAHTARI) === "1") {
@@ -91,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    document.getElementById("urunEkleFormu").addEventListener("submit", (e) => {
+    document.getElementById("urunEkleFormu").addEventListener("submit", async (e) => {
         e.preventDefault();
         const yeniUrun = {
             id: Date.now(),
@@ -102,14 +135,26 @@ document.addEventListener("DOMContentLoaded", () => {
             aciklama: document.getElementById("urunAciklama").value.trim()
         };
 
-        const liste = urunleriGetir();
-        liste.push(yeniUrun);
-        urunleriKaydet(liste);
+        try {
+            const res = await fetch("/api/urunler", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(yeniUrun)
+            });
 
-        e.target.reset();
-        adminUrunleriCiz();
+            if (!res.ok) {
+                const metin = await res.text();
+                throw new Error(`Kayıt başarısız (${res.status}): ${metin}`);
+            }
+
+            e.target.reset();
+            alert("Ürün veritabanına kaydedildi.");
+            adminUrunleriCiz();
+        } catch (err) {
+            console.error(err);
+            alert("ÜRün kaydedilirken hata oluştu. Console'u kontrol et.");
+       }
     });
-
     document.getElementById("cikisBtn").addEventListener("click", () => {
         sessionStorage.removeItem(OTURUM_ANAHTARI);
         location.reload();

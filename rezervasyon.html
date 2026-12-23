@@ -20,8 +20,8 @@
                 </a>
             </div>
             <div class="menu-grup sag-grup">
-                <a href="iletisim.html">İletişim</a>
                 <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="iletisim.html">İletişim</a>
                 <a href="admin.html">Admin</a>
             </div>
         </nav>
@@ -113,8 +113,7 @@
     </main>
 
     <script>
-        const REZ_ANAHTARI = "rezervasyonlar";
-        function rezervasyonOlustur(event) {
+       async function rezervasyonOlustur(event) {
             if (event) event.preventDefault();
 
             const adSoyad = document.getElementById("adsoyad").value.trim();
@@ -137,30 +136,43 @@
                 saat: saat,
                 kisi: kisi,
                 mesaj: mesaj,
-                kayitZamani: new Date().toISOString()
             };
 
-            const rezervasyonlar = JSON.parse(localStorage.getItem(REZ_ANAHTARI)) || [];
-            rezervasyonlar.push(rezervasyon);
-            localStorage.setItem(REZ_ANAHTARI, JSON.stringify(rezervasyonlar));
+        try{    
+            const res = await fetch("/api/rezervasyonlar", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(rezervasyon)
+                });
+
+                if (!res.ok) {
+                    const hataMetni = await res.text();
+                    throw new Error(`Kayıt başarısız (${res.status}): ${hataMetni}`);
+                }
 
             document.getElementById("rezervasyonForm").reset();
             document.getElementById("rezervasyonForm").style.display = "none";
             document.getElementById("basariMesaji").style.display = "block";
+            } catch (err) {
+                console.error(err);
+                alert("Rezervasyon kaydedilirken bir hata oluştu.");
+            }
         }
-
+    
         function yeniRezervasyonAc() {
             document.getElementById("rezervasyonForm").reset();
             document.getElementById("rezervasyonForm").style.display = "block";
             document.getElementById("basariMesaji").style.display = "none";
         }
 
+        const tarihInput = document.getElementById("tarih");
+        if (tarihInput) {
         const bugun = new Date();
         const yil = bugun.getFullYear();
         const ay = String(bugun.getMonth() + 1).padStart(2, '0');
         const gun = String(bugun.getDate()).padStart(2, '0');
-        const bugununTarihi = yil + "-" + ay + "-" + gun;
-        document.getElementById("tarih").min = bugununTarihi;
+        tarihInput.min =`${yil}-${ay}-${gun}`;
+        }
     </script>
 </body>
 </html>
