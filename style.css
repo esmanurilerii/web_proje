@@ -395,70 +395,6 @@ button:hover {
     background-color: #6b9278;
 }
 
-.ana-cerceve.iletisim-yan-yana {
-    display: flex;
-    align-items:center;
-    justify-content: space-between;
-    gap: 24px;
-    max-width: 920px;
-    margin: 0 auto;
-    background-color:#b7cbb9; 
-    border:2px solid #526b4a;
-    border-radius: 12px;
-    padding: 24px;
-    overflow: hidden;
-    
-}
-.iletisim-yan-yana .iletisim-bilgileri {
-    flex: 0 1 260px;
-    min-width: 200px;
-    text-align: left;
-}
-.iletisim-bilgileri h2 {
-    color: #526b4a;
-    text-align: left;
-    margin: 8px 0 4px;
-}
-.iletisim-bilgileri p {
-    font-size: 16px;
-    margin: 10px 0;
-    color: #1f3a2c;
-    word-break: break-word;
-}
-
-.iletisim-yan-yana .iletisim-gorsel-alan {
-   flex: 1 0 340px;
-    width: 340px;
-    max-width: 100%;
-    margin: 8px; 
-    border-radius: 16px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background-color: rgba(251, 249, 240, 0.45);
-}
-
-.iletisim-yan-yana .iletisim-gorsel-alan img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-    border-radius: 16px;
-}
-
-@media (max-width: 850px) {
-    .ana-cerceve.iletisim-yan-yana {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 20px;
-    }
-    .iletisim-yan-yana .iletisim-gorsel-alan {
-    flex: none;
-    width: auto;
-    margin: 8px 0 0;
-    }
-}
-
 .hakkimizda-serit-metin {
     max-width: 820px;
     margin: 12px auto 24px;
@@ -522,5 +458,164 @@ button:hover {
         width: 80px;
     }
 }
+
+.ana-cerceve.iletisim-yan-yana {
+    display: flex;
+    align-items:center;
+    justify-content: flex-start;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color:#b7cbb9; 
+    border:2px solid #526b4a;
+    border-radius: 12px;
+    padding: 24px;
+    overflow: hidden;
+    align-items:center;
+}
+
+.iletisim-yan-yana .iletisim-bilgileri {
+    flex: 0 0 260px;
+    min-width: 0;
+    text-align: left;
+}
+
+.iletisim-bilgileri h2 {
+    color: #526b4a;
+    text-align: left;
+    margin: 8px 0 4px;
+}
+.iletisim-bilgileri p {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #1f3a2c;
+    word-break: break-word;
+}
+
+.iletisim-yan-yana .iletisim-gorsel-alan,
+.iletisim-yan-yana .iletisim-harita {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    height: 350px;
+    margin: 0;
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.iletisim-yan-yana .iletisim-gorsel-alan img {
+    display: block;
+    width: 100%;
+    height: 350px;
+    max-width: none;
+    object-fit: cover;
+}
+
+.iletisim-yan-yana .iletisim-harita iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: 0;
+}
+
+@media (max-width: 850px) {
+     .ana-cerceve.iletisim-yan-yana {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+    
+    .iletisim-yan-yana .iletisim-bilgileri {
+        flex: none;
+        width: 100%;
+    }
+
+    .iletisim-yan-yana .iletisim-gorsel-alan,
+    .iletisim-yan-yana .iletisim-harita {
+        flex: none;
+        width: 100%;
+        height: 300px;
+    }
+    .iletisim-yan-yana .iletisim-gorsel-alan img,
+    .iletisim-yan-yana .iletisim-harita iframe {
+        height: 100%;
+    }
+}
+
+.site-footer {
+    background-color: #365c42;
+    color: #f5f5ed;
+    padding: 50px 25px 20px;
+    margin-top: 60px;
+}
+
+.footer-icerik {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.footer-bolum {
+    flex: 1 1 200px;
+}
+
+.footer-logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.footer-bolum h3 {
+    color: #dce8d5;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-bolum p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.footer-bolum a {
+    display: block;
+    color: #f5f5ed;
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+.footer-bolum a:hover {
+    color: #b7cbb9;
+}
+
+.footer-bolum i {
+    margin-right: 10px;
+    color: #dce8d5;
+}
+
+.footer-alt {
+    text-align: center;
+    border-top: 1px solid #78917b;
+    margin-top: 35px;
+    padding-top: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .footer-icerik {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .footer-bolum {
+        flex: none;
+        width: 100%;
+    }
+}
+
+
 
     
